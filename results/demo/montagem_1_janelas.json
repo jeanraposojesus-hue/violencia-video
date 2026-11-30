@@ -1,0 +1,80 @@
+{
+ "video": "data/demo/montagem_1.mp4",
+ "duracao_s": 31.33,
+ "fps": 30.0,
+ "limiar": 0.53,
+ "janelas": [
+  {
+   "inicio_s": 0.0,
+   "fim_s": 5.0,
+   "prob": 0.0056
+  },
+  {
+   "inicio_s": 2.5,
+   "fim_s": 7.5,
+   "prob": 0.9853
+  },
+  {
+   "inicio_s": 5.0,
+   "fim_s": 10.0,
+   "prob": 0.9888
+  },
+  {
+   "inicio_s": 7.5,
+   "fim_s": 12.5,
+   "prob": 0.6137
+  },
+  {
+   "inicio_s": 10.0,
+   "fim_s": 15.0,
+   "prob": 0.9703
+  },
+  {
+   "inicio_s": 12.5,
+   "fim_s": 17.5,
+   "prob": 0.9953
+  },
+  {
+   "inicio_s": 15.0,
+   "fim_s": 20.0,
+   "prob": 0.0563
+  },
+  {
+   "inicio_s": 17.5,
+   "fim_s": 22.5,
+   "prob": 0.0049
+  },
+  {
+   "inicio_s": 20.0,
+   "fim_s": 25.0,
+   "prob": 0.2491
+  },
+  {
+   "inicio_s": 22.5,
+   "fim_s": 27.5,
+   "prob": 0.9029
+  },
+  {
+   "inicio_s": 25.0,
+   "fim_s": 30.0,
+   "prob": 0.2001
+  },
+  {
+   "inicio_s": 26.33,
+   "fim_s": 31.33,
+   "prob": 0.0626
+  }
+ ],
+ "intervalos": [
+  {
+   "inicio_s": 3.73,
+   "fim_s": 16.23,
+   "prob_max": 0.9953
+  },
+  {
+   "inicio_s": 23.73,
+   "fim_s": 26.23,
+   "prob_max": 0.9029
+  }
+ ]
+}

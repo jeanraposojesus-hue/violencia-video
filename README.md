@@ -68,4 +68,15 @@ python src/treinar_gru.py --busca        # configuracoes contra sobreajuste (so 
 python src/avaliar.py    # limiares pela validacao; tabela, McNemar, matrizes, predicoes
 ```
 
+## Etapa 8 - demonstracao
+
+```bash
+python src/demo.py video.mp4                                   # intervalos + grafico em results/demo/
+python src/demo.py video.mp4 --video-saida video_anotado.mp4   # copia com a probabilidade na tela
+python src/montar_video_demo.py                                # videos longos montados com clipes do teste
+python src/demo.py data/demo/montagem_1.mp4 --verdade data/demo/montagem_1_verdade.json
+```
+
+Rascunho do relatorio final: `docs/relatorio_final.md`.
+
 Todos os scripts usam caminhos relativos a raiz do projeto.

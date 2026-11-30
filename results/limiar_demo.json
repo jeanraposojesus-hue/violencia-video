@@ -1,0 +1,5 @@
+{
+ "limiar": 0.53,
+ "f1_val": 0.9764,
+ "modelo": "media das GRUs s0, s1, s2"
+}
