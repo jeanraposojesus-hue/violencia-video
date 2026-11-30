@@ -53,4 +53,13 @@ python src/conferir_features.py      # formato, NaN, ordem dos ids
 python src/baseline.py               # results/baseline.json (C escolhido pela validacao)
 ```
 
+## Etapa 6 - GRU
+
+```bash
+python src/treinar_gru.py --sanidade     # 20 videos: a perda tem que ir a ~0
+python src/treinar_gru.py                # 3 sementes -> results/gru_s{0,1,2}.pt, curvas
+python src/treinar_gru.py --embaralhado  # experimento com a ordem dos quadros sorteada
+python src/treinar_gru.py --busca        # configuracoes contra sobreajuste (so validacao)
+```
+
 Todos os scripts usam caminhos relativos a raiz do projeto.

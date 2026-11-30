@@ -1,0 +1,50 @@
+[
+ {
+  "oculto": 128,
+  "dropout": 0.3,
+  "f1_val_media": 0.9731,
+  "f1_val_desvio": 0.0037,
+  "menor_perda_val_media": 0.0981,
+  "melhor_epoca": [
+   3,
+   8,
+   7
+  ]
+ },
+ {
+  "oculto": 128,
+  "dropout": 0.5,
+  "f1_val_media": 0.9722,
+  "f1_val_desvio": 0.0018,
+  "menor_perda_val_media": 0.0956,
+  "melhor_epoca": [
+   5,
+   3,
+   5
+  ]
+ },
+ {
+  "oculto": 64,
+  "dropout": 0.3,
+  "f1_val_media": 0.9678,
+  "f1_val_desvio": 0.0067,
+  "menor_perda_val_media": 0.1138,
+  "melhor_epoca": [
+   20,
+   9,
+   2
+  ]
+ },
+ {
+  "oculto": 64,
+  "dropout": 0.5,
+  "f1_val_media": 0.9667,
+  "f1_val_desvio": 0.0004,
+  "menor_perda_val_media": 0.105,
+  "melhor_epoca": [
+   14,
+   6,
+   9
+  ]
+ }
+]
