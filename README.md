@@ -77,6 +77,6 @@ python src/montar_video_demo.py                                # videos longos m
 python src/demo.py data/demo/montagem_1.mp4 --verdade data/demo/montagem_1_verdade.json
 ```
 
-Rascunho do relatorio final: `docs/relatorio_final.md`.
+Rascunho do relatorio final: `docs/relatorio_final.md` (PDF: `python src/gerar_pdf_relatorio.py` -> `docs/relatorio_final.pdf`).
 
 Todos os scripts usam caminhos relativos a raiz do projeto.

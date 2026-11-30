@@ -1,6 +1,6 @@
 # Detecção de violência em vídeos por visão computacional
 
-**CEFET/RJ — Processamento de Sinais II** · Professor: Gabriel Matos Araújo
+**CEFET/RJ — Processamento de Sinais II** · Professor: Gabriel Matos Araújo<br>
 Aluno: _(preencher)_ · Matrícula: _(preencher)_
 
 > Rascunho montado a partir dos relatórios de cada etapa (`results/etapa*_relatorio.md`).
@@ -41,6 +41,8 @@ Para isolar o papel do tempo, o trabalho compara dois modelos que usam
 - Duração mediana de **5,0 s** nas duas classes (Q1–Q3: 4,9–5,0 s).
 - 7 vídeos com erros leves de decodificação H.264 (NV_355 a NV_363), mantidos.
 - Figuras: `results/fig_duracao.png` e `results/fig_resolucao.png`.
+
+![Figura 1 — Duração dos vídeos por classe (valores acima de 7 s somados na última barra).](../results/fig_duracao.png)
 
 ### 2.2 Auditoria de duplicatas (Etapa 2)
 
@@ -98,6 +100,8 @@ entre amostras, como um soco, podem não ser capturados. A taxa também varia en
 vídeos, de 1,4 a 8,0 quadros/s, de modo que cada passo da GRU corresponde a um
 intervalo de tempo diferente.
 
+![Figura 2 — Os 16 quadros amostrados de um vídeo violento (V_1) e de um não violento (NV_1), filmados na mesma sala, com as mesmas pessoas.](../results/fig_16_quadros.png)
+
 ### 3.2 Características visuais (Etapa 4)
 
 Uma **ResNet-18 pré-treinada no ImageNet e congelada** (`fc = Identity`, modo
@@ -134,6 +138,8 @@ A GRU sobreajusta rápido: o F1 de treino chega a 1,0 por volta da época 8
 (`results/fig_curvas_gru.png`). Variações com oculto 64 e dropout 0,5 não
 melhoraram o resultado.
 
+![Figura 3 — Curvas de perda e F1 da GRU nas 3 sementes (tracejado: treino; contínuo: validação).](../results/fig_curvas_gru.png)
+
 ### 4.2 Teste (tabela principal)
 
 | Modelo | Acurácia | Precisão | Recall | F1 | F1 só cenas externas |
@@ -153,6 +159,8 @@ melhoraram o resultado.
   baixo no subconjunto 224×224 (0,85) vem de ele ter só 29 violentos em 140
   vídeos, não de mais erros.
 
+![Figura 4 — Matrizes de confusão no teste: baseline e GRU (voto da maioria das 3 sementes).](../results/fig_matrizes_confusao.png)
+
 ### 4.3 Demonstração (Etapa 8)
 
 `python src/demo.py video.mp4` divide o vídeo em janelas de 5 s (a mediana do
@@ -169,6 +177,8 @@ Ele foi testado em dois vídeos de cerca de 32 s montados com clipes do teste:
 - **Montagem 2** (casos difíceis): V_381 e V_906 foram sinalizados; V_667 (choque
   no futebol australiano) passou despercebido; o trecho de NV_20 (largada de
   corrida) e parte de NV_565 geraram alerta, os mesmos erros da Etapa 7.
+
+![Figura 5 — Demonstração na montagem 2: probabilidade por janela de 5 s, trechos sinalizados (vermelho) e violência real (verde).](../results/demo/montagem_2_probabilidade.png)
 
 ## 5. Análise de erros
 
@@ -193,6 +203,8 @@ Todos os 15 erros da GRU no teste foram assistidos e classificados
   segundos; em V_3, um agarramento quase não tem movimento.
 - **Atalho de cenário:** um homem apenas sentado na sala onde foram encenadas
   brigas recebeu P = 0,71.
+
+![Figura 6 — Exemplos de erros da GRU. Em cima, violentos perdidos: boxe em ringue e cena de filme escura. Embaixo, alarmes falsos: largada de 100 m e jogadores de futebol australiano.](../results/fig_erros_exemplos.jpg)
 
 ## 6. Limitações e ética
 
