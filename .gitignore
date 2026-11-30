@@ -11,3 +11,4 @@ dl/
 
 # checkpoints grandes
 results/*.pt
+*.bundle
