@@ -62,4 +62,10 @@ python src/treinar_gru.py --embaralhado  # experimento com a ordem dos quadros s
 python src/treinar_gru.py --busca        # configuracoes contra sobreajuste (so validacao)
 ```
 
+## Etapa 7 - teste (aberto uma unica vez)
+
+```bash
+python src/avaliar.py    # limiares pela validacao; tabela, McNemar, matrizes, predicoes
+```
+
 Todos os scripts usam caminhos relativos a raiz do projeto.

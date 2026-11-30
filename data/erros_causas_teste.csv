@@ -1,0 +1,16 @@
+video_id,tipo,causa,detalhe
+Violence/V_3,FN,Outra,agarramento quase parado no chao (encenado em sala); pouca acao visivel
+Violence/V_33,FN,Cena noturna ou escura,cena de filme muito escura; a briga so aparece nos ultimos quadros
+Violence/V_381,FN,Outra,agressao so nos ultimos segundos; a maior parte do video e conversa na rua
+Violence/V_408,FN,Esporte ou brincadeira parecida com briga,luta de boxe em ringue rotulada como violencia
+Violence/V_536,FN,Esporte ou brincadeira parecida com briga,briga em jogo de beisebol; varios planos abertos e distantes
+Violence/V_543,FN,Esporte ou brincadeira parecida com briga,empurra-empurra no beisebol + trecho de basquete em baixa resolucao
+Violence/V_667,FN,Esporte ou brincadeira parecida com briga,choque em jogo de futebol australiano
+Violence/V_671,FN,Esporte ou brincadeira parecida com briga,empurra-empurra entre jogadores de futebol australiano
+Violence/V_736,FN,Cena noturna ou escura,luta de filme a noite num jardim pouco iluminado
+NonViolence/NV_163,FP,Outra,dois homens sorrindo dentro de um carro (clipe musical); sem acao
+NonViolence/NV_20,FP,Aglomeracao ou corrida,largada de corrida de 100 m com camera muito proxima
+NonViolence/NV_27,FP,Aglomeracao ou corrida,arquivo identico a NV_20 (mesmo grupo de duplicatas)
+NonViolence/NV_207,FP,Esporte ou brincadeira parecida com briga,esqui alpino em movimento rapido
+NonViolence/NV_359,FP,Outra,homem sentado na sala usada nas encenacoes de briga (atalho de cenario)
+NonViolence/NV_565,FP,Esporte ou brincadeira parecida com briga,jogadores de futebol australiano agrupados perto da arbitragem
