@@ -1,0 +1,13 @@
+# ambiente
+.venv/
+__pycache__/
+*.pyc
+
+# dados pesados (nao versionar)
+data/raw/
+data/features/
+dl/
+*.zip
+
+# checkpoints grandes
+results/*.pt

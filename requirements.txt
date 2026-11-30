@@ -1,0 +1,11 @@
+opencv-python-headless
+pandas
+numpy
+matplotlib
+tqdm
+tabulate
+scikit-learn
+imagehash
+pillow
+joblib
+# PyTorch/torchvision: instalar pelo comando de pytorch.org conforme a GPU

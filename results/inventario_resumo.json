@@ -1,0 +1,13 @@
+{
+  "videos_total": 2000,
+  "videos_legiveis": 2000,
+  "ilegiveis": [],
+  "contagem_divergente": 0,
+  "duracao_mediana_s": 5.0,
+  "duracao_mediana_por_classe_s": {
+    "NonViolence": 5.0,
+    "Violence": 5.0
+  },
+  "fps_mediano": 29.0,
+  "taxa_efetiva_16_quadros_hz_mediana": 3.2
+}
