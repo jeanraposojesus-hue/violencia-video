@@ -1,0 +1,15 @@
+{
+  "videos_verificados": 1698,
+  "falhas": [],
+  "taxa_efetiva_hz": {
+    "mediana": 3.2,
+    "min": 1.41,
+    "max": 8.0
+  },
+  "intervalo_entre_amostras_s_mediana": 0.333,
+  "fps_original_mediano": 29.0,
+  "exemplos_figura": {
+    "Violence": "Violence/V_1",
+    "NonViolence": "NonViolence/NV_1"
+  }
+}

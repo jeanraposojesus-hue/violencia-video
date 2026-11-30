@@ -34,4 +34,23 @@ python src/dividir.py              # splits/{train,val,test}.csv + results/divis
 Os rotulos de ambiente do teste (`data/ambiente_rotulos.csv`) foram feitos a mao
 com `python src/mosaicos.py videos --split test --saida results/mosaicos/ambiente_test`.
 
+## Etapa 3 - amostragem
+
+```bash
+python src/verificar_amostragem.py   # amostrar() em treino+val, figura dos 16 quadros
+```
+
+## Etapa 4 - caracteristicas (rodar na workstation02, dentro do tmux)
+
+```bash
+python src/extrair_features.py       # data/features/{train,val,test}.npz  (N, 16, 512)
+python src/conferir_features.py      # formato, NaN, ordem dos ids
+```
+
+## Etapa 5 - baseline
+
+```bash
+python src/baseline.py               # results/baseline.json (C escolhido pela validacao)
+```
+
 Todos os scripts usam caminhos relativos a raiz do projeto.
