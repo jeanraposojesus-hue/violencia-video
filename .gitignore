@@ -4,11 +4,12 @@ __pycache__/
 *.pyc
 
 # dados pesados (nao versionar)
+# data/inventario.csv e splits/ SAO versionados; so videos e features ficam fora
 data/raw/
 data/features/
 dl/
 *.zip
+*.bundle
 
 # checkpoints grandes
 results/*.pt
-*.bundle
