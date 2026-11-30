@@ -1,0 +1,49 @@
+{
+  "modelo": "StandardScaler + LogisticRegression sobre a media dos 16 vetores (512)",
+  "C_escolhido": 0.01,
+  "validacao": {
+    "f1": 0.9733,
+    "acuracia": 0.9732,
+    "precisao": 0.9605,
+    "recall": 0.9865
+  },
+  "busca_C": [
+    {
+      "C": 0.0001,
+      "f1_treino": 0.9062,
+      "f1_val": 0.9236,
+      "acuracia_val": 0.9231
+    },
+    {
+      "C": 0.001,
+      "f1_treino": 0.9431,
+      "f1_val": 0.9699,
+      "acuracia_val": 0.9699
+    },
+    {
+      "C": 0.01,
+      "f1_treino": 0.9801,
+      "f1_val": 0.9733,
+      "acuracia_val": 0.9732
+    },
+    {
+      "C": 0.1,
+      "f1_treino": 0.9986,
+      "f1_val": 0.9533,
+      "acuracia_val": 0.9532
+    },
+    {
+      "C": 1,
+      "f1_treino": 1.0,
+      "f1_val": 0.9536,
+      "acuracia_val": 0.9532
+    },
+    {
+      "C": 10,
+      "f1_treino": 1.0,
+      "f1_val": 0.9498,
+      "acuracia_val": 0.9498
+    }
+  ],
+  "features": "data/features"
+}
