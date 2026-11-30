@@ -13,3 +13,6 @@ dl/
 
 # checkpoints grandes
 results/*.pt
+results/mosaicos/
+data/dist_phash.npy
+data/dist_phash_ids.csv

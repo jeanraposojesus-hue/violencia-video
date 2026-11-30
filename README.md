@@ -24,4 +24,14 @@ python src/inventario.py
 python src/resumo_inventario.py
 ```
 
+## Etapa 2 - reproduzir
+
+```bash
+python src/auditoria.py            # pHash, grupos (limiar 16), exclusoes, formato -> data/auditoria.csv
+python src/dividir.py              # splits/{train,val,test}.csv + results/divisao_resumo.md
+```
+
+Os rotulos de ambiente do teste (`data/ambiente_rotulos.csv`) foram feitos a mao
+com `python src/mosaicos.py videos --split test --saida results/mosaicos/ambiente_test`.
+
 Todos os scripts usam caminhos relativos a raiz do projeto.
