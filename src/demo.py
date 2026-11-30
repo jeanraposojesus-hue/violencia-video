@@ -22,6 +22,8 @@ Uso (a partir da raiz do projeto):
 """
 import argparse
 import json
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -204,6 +206,23 @@ def video_anotado(caminho, saida, regs, probs, limiar, fps):
         i += 1
     cap.release()
     out.release()
+    converter_h264(saida)
+
+
+def converter_h264(saida):
+    """Recodifica em H.264 (toca no VS Code e no navegador). Sem ffmpeg, mantem o mp4v."""
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        print("aviso: ffmpeg ausente; o video ficou em mp4v (abra no VLC)")
+        return
+    tmp = Path(saida).with_suffix(".tmp.mp4")
+    r = subprocess.run([ffmpeg, "-v", "error", "-y", "-i", str(saida), "-c:v", "libx264",
+                        "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(tmp)])
+    if r.returncode == 0:
+        tmp.replace(saida)
+    else:
+        tmp.unlink(missing_ok=True)
+        print("aviso: falha ao converter para H.264; o video ficou em mp4v (abra no VLC)")
 
 
 def main():
