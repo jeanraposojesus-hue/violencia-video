@@ -28,6 +28,7 @@ Uso (a partir da raiz do projeto):
     python src/gradcam.py --videos Violence/V_1 NonViolence/NV_1     # do dataset
     python src/gradcam.py --arquivo cena.mp4 --inicio 6.4 --fim 11.4  # qualquer video
     python src/gradcam.py --exemplos                                  # conjunto do relatorio
+    python src/gradcam.py --painel                                    # painel de 3 quadros (relatorio/slides)
 Figuras em results/gradcam/.
 """
 import argparse
@@ -237,6 +238,48 @@ def resumo(itens, saida):
     print(f"resumo -> {saida.relative_to(RAIZ)}")
 
 
+# (video_id, indice do quadro entre os 16, titulo, explicacao)
+PAINEL = [
+    ("Violence/V_1", 8, "Acerto · violência (P = 0,93)", "O mapa cai sobre os dois homens atracados"),
+    ("Violence/V_408", 3, "Violento perdido · boxe (P = 0,16)",
+     "Pró “não violência”: o ringue, não os lutadores"),
+    ("NonViolence/NV_20", 5, "Alarme falso · largada (P = 0,92)",
+     "Corpos agachados e borrados lembram briga"),
+]
+
+
+def painel():
+    """Um quadro por video, com o mapa: PNGs avulsos (slides) e uma figura (relatorio)."""
+    corpo, grus, limiar = carregar_modelos()
+    inv = pd.read_csv(RAIZ / "data" / "inventario.csv").set_index("video_id")
+    SAIDA.mkdir(parents=True, exist_ok=True)
+    fig, eixos = plt.subplots(1, len(PAINEL), figsize=(4.4 * len(PAINEL), 3.9), facecolor="#F7F6F2")
+    for ax, (vid, t, titulo, expl) in zip(eixos, PAINEL):
+        r = inv.loc[vid]
+        alvo = indices_alvo(r.n_quadros)
+        quadros = ler_originais(RAIZ / r.caminho, alvo)
+        prob, violento, cam, _ = gradcam(corpo, grus, limiar, quadros)
+        img = sobrepor(quadros[t], cam[t], alto=480)
+        h, w = img.shape[:2]  # caixa 4:3 (640x480), sem cortar o mapa
+        caixa = np.full((480, 640, 3), (247, 246, 242), np.uint8)
+        if w > 640:
+            img = cv2.resize(img, (640, int(h * 640 / w)), interpolation=cv2.INTER_AREA)
+            h, w = img.shape[:2]
+        y0, x0 = (480 - h) // 2, (640 - w) // 2
+        caixa[y0:y0 + h, x0:x0 + w] = img
+        nome = vid.split("/")[-1]
+        cv2.imwrite(str(SAIDA / f"painel_{nome}.png"), cv2.cvtColor(caixa, cv2.COLOR_RGB2BGR))
+        ax.imshow(caixa)
+        ax.set_title(f"{nome} — {titulo}\n{expl}", fontsize=11, color=TINTA, wrap=True)
+        ax.axis("off")
+        print(f"{nome}: P={prob:.2f}, quadro {alvo[t] / (r.n_quadros / r.duracao_s):.1f} s")
+    fig.tight_layout(w_pad=0.6)
+    fig.savefig(RES / "fig_gradcam_painel.png", dpi=150, facecolor=fig.get_facecolor(),
+                bbox_inches="tight", pad_inches=0.05)
+    plt.close(fig)
+    print("painel -> results/fig_gradcam_painel.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--videos", nargs="*", default=[], help="video_id do dataset, ex. Violence/V_1")
@@ -244,7 +287,10 @@ def main():
     ap.add_argument("--inicio", type=float, help="segundos (com --arquivo)")
     ap.add_argument("--fim", type=float, help="segundos (com --arquivo)")
     ap.add_argument("--exemplos", action="store_true", help="os exemplos do relatorio + figura resumo")
+    ap.add_argument("--painel", action="store_true", help="painel de 3 quadros para relatorio e slides")
     a = ap.parse_args()
+    if a.painel:
+        return painel()
     torch.manual_seed(0)
     corpo, grus, limiar = carregar_modelos()
     inv = pd.read_csv(RAIZ / "data" / "inventario.csv").set_index("video_id")

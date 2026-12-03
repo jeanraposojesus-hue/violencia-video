@@ -206,6 +206,37 @@ Todos os 15 erros da GRU no teste foram assistidos e classificados
 
 ![Figura 6 — Exemplos de erros da GRU. Em cima, violentos perdidos: boxe em ringue e cena de filme escura. Embaixo, alarmes falsos: largada de 100 m e jogadores de futebol australiano.](../results/fig_erros_exemplos.jpg)
 
+### 5.1 Onde o modelo olha (Grad-CAM)
+
+Para ver em que o modelo se apoia, aplicou-se **Grad-CAM** (Selvaraju et al.,
+2017) ao modelo completo: o gradiente da decisão final (média dos logits das 3
+GRUs) atravessa a GRU e chega à última camada convolucional da ResNet-18
+(7×7×512) em cada um dos 16 quadros. Os pesos congelados não impedem esse
+cálculo, então o mapa explica a decisão da GRU, e não só o que a CNN reconhece.
+A importância de cada quadro foi medida por **oclusão**: o vetor do quadro é
+trocado pela média do vídeo e mede-se a queda do logit. Gradiente × entrada foi
+testado e descartado, porque, sendo a GRU muito não linear, a aproximação
+contradizia a própria probabilidade. Foram analisados 7 vídeos, entre acertos e
+erros típicos (`src/gradcam.py`; figuras em `results/gradcam/`).
+
+![Figura 7 — Grad-CAM em três vídeos: em laranja, as regiões que mais levaram à decisão do modelo.](../results/fig_gradcam_painel.png)
+
+- **Nos acertos, o modelo olha para as pessoas e a interação.** Em V_1, os
+  quadros da agressão e da queda sustentam "violência", com o mapa sobre os dois
+  homens atracados.
+- **Nos erros, o contexto pesa mais que a ação.** No boxe (V_408), o que levou a
+  "não violência" foi o ringue (tablado, cordas, logotipos), não os lutadores;
+  nos quadros do nocaute a evidência de violência sobe, mas não vence. Na
+  largada de 100 m (NV_20), os corpos agachados e borrados em close sustentam
+  "violência". No homem sentado (NV_359), o mapa fica nas pernas, na cadeira e no
+  chão da sala das encenações, nunca no rosto, o que reforça o atalho de cenário.
+- **"Não violência" é o padrão do modelo:** em vídeos normais com P perto de 0
+  (sinuca, NV_1), quase nenhum quadro tem região a favor dessa classe. O modelo
+  decide pela ausência de pistas de briga.
+- **O fim do clipe pesa mais:** nos casos com P intermediária, retirar o último
+  quadro é o que mais muda a decisão. A GRU usa o tempo dessa forma, dando mais
+  peso aos quadros recentes, mas sem captar movimento.
+
 ## 6. Limitações e ética
 
 - **Origem dos dados:** os vídeos do YouTube têm direitos dos autores originais, e
@@ -221,6 +252,9 @@ Todos os 15 erros da GRU no teste foram assistidos e classificados
 - **Duplicatas:** o hash perceptual não detecta a mesma briga filmada de outro
   ângulo.
 - **Tamanho do teste:** com 298 vídeos, 1 ponto de F1 equivale a 2 ou 3 vídeos.
+- **Explicabilidade:** os mapas do Grad-CAM têm resolução 7×7, ficam fracos
+  quando P está perto de 0 ou 1 e cobrem 7 vídeos escolhidos a dedo. São
+  indícios do comportamento do modelo, não uma estatística.
 - **Demonstração:** o modelo foi treinado com clipes curtos inteiros; em vídeos
   longos, as janelas de 5 s são uma aproximação.
 - **Uso:** a saída é uma estimativa para **revisão humana obrigatória**. O sistema
@@ -243,6 +277,9 @@ Três fatores explicam esse resultado:
 2. A subamostragem a cerca de 3,2 quadros/s perde movimentos rápidos.
 3. A ResNet-18 congelada descreve objetos, não movimento.
 
+O Grad-CAM confirma essa leitura: nos acertos o modelo olha para as pessoas, mas
+nos erros o cenário (ringue, sala, close de corpos) decide mais que a ação.
+
 **Trabalhos futuros:** características de movimento (fluxo óptico, CNNs 3D),
 amostragem mais densa (comparar 8, 16 e 32 quadros), *fine-tuning* da CNN e
 avaliação em vídeos de câmeras reais com rótulos por trecho.
@@ -256,5 +293,8 @@ avaliação em vídeos de câmeras reais com rótulos por trecho.
   Recognition". CVPR, 2016.
 - K. Cho et al. "Learning Phrase Representations using RNN Encoder–Decoder for
   Statistical Machine Translation". EMNLP, 2014.
+- R. R. Selvaraju, M. Cogswell, A. Das, R. Vedantam, D. Parikh, D. Batra.
+  "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based
+  Localization". ICCV, 2017.
 - Q. McNemar. "Note on the sampling error of the difference between correlated
   proportions or percentages". Psychometrika, 12(2), 1947.
