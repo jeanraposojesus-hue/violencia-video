@@ -79,4 +79,14 @@ python src/demo.py data/demo/montagem_1.mp4 --verdade data/demo/montagem_1_verda
 
 Rascunho do relatorio final: `docs/relatorio_final.md` (PDF: `python src/gerar_pdf_relatorio.py` -> `docs/relatorio_final.pdf`).
 
+## Grad-CAM - onde o modelo olha
+
+```bash
+python src/gradcam.py --exemplos                                  # 7 videos do relatorio + resumo
+python src/gradcam.py --videos Violence/V_1                       # qualquer video do dataset
+python src/gradcam.py --arquivo cena.mp4 --inicio 6.4 --fim 11.4  # qualquer video, um trecho
+```
+
+Figuras em `results/gradcam/`; leitura em `results/gradcam_relatorio.md`.
+
 Todos os scripts usam caminhos relativos a raiz do projeto.
