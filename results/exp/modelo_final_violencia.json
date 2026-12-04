@@ -1,0 +1,8 @@
+{
+ "tarefa": "violencia",
+ "modelo": "vit_b_16/logistica",
+ "metrica": "f1",
+ "media_cv": 0.9682,
+ "registrado_em": "2026-12-04T18:36:25+00:00",
+ "regra": "maior media da metrica primaria nas 15 dobras; empate -> mais simples"
+}
