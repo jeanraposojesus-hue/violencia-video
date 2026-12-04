@@ -29,14 +29,15 @@ def main():
             continue
         d = np.load(p, allow_pickle=False)
         X, y, ids = d["X"], d["y"], d["ids"]
+        dim = X.shape[-1] if X.shape[-1] in (512, 768) else 512  # 512 ResNet-18, 768 ViT-B/16
         df = pd.read_csv(RAIZ / "splits" / f"{split}.csv").head(len(ids))
         checks = {
-            "formato (N,16,512)": X.ndim == 3 and X.shape[1:] == (16, 512),
+            f"formato (N,16,{dim})": X.ndim == 3 and X.shape[1:] == (16, dim),
             "N igual ao CSV": len(X) == len(pd.read_csv(RAIZ / "splits" / f"{split}.csv")),
             "sem NaN/inf": bool(np.isfinite(X).all()),
             "ids na ordem do CSV": (ids == df.video_id.values).all(),
             "rotulos iguais ao CSV": (y == df.rotulo.values).all(),
-            "valores >= 0": bool((X >= 0).all()),
+            **({"valores >= 0 (saida de ReLU)": bool((X >= 0).all())} if dim == 512 else {}),
         }
         ok = all(checks.values())
         tudo_ok &= ok
