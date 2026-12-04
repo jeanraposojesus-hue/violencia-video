@@ -1,0 +1,81 @@
+{
+ "tres_classes": {
+  "kappa": 0.9743,
+  "ic95": [
+   0.9133,
+   1.0
+  ],
+  "concordancia_bruta": 0.99,
+  "n": 100
+ },
+ "sem_A001_A003": {
+  "kappa": 0.974,
+  "ic95": [
+   0.9105,
+   1.0
+  ],
+  "concordancia_bruta": 0.9897,
+  "n": 97
+ },
+ "binario_esporte_fora": {
+  "kappa": 0.9743,
+  "ic95": [
+   0.9133,
+   1.0
+  ],
+  "concordancia_bruta": 0.99,
+  "n": 100
+ },
+ "formato_224_fmp4": {
+  "kappa": 1.0,
+  "ic95": [
+   1.0,
+   1.0
+  ],
+  "concordancia_bruta": 1.0,
+  "n": 20
+ },
+ "formato_original": {
+  "kappa": 0.9403,
+  "ic95": [
+   0.7802,
+   1.0
+  ],
+  "concordancia_bruta": 0.9875,
+  "n": 80
+ },
+ "matriz_A_linhas_B_colunas": {
+  "classes": [
+   "esporte",
+   "fora",
+   "indefinido"
+  ],
+  "valores": [
+   [
+    26,
+    1,
+    0
+   ],
+   [
+    0,
+    73,
+    0
+   ],
+   [
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "discordancias": [
+  {
+   "codigo": "A046",
+   "video_id": "Violence/V_88",
+   "formato": "original",
+   "contexto_A": "esporte",
+   "contexto_B": "fora"
+  }
+ ],
+ "criterio_protocolo": "kappa >= 0,60 para a P3 ser confirmatoria"
+}
