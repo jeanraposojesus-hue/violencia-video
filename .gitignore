@@ -19,3 +19,5 @@ data/dist_phash_ids.csv
 data/demo/
 data/features_vit/
 data/anotacao/anotador_B_bruto/
+# CV de violencia em andamento (versionada ao final)
+results/exp/cv_violencia.csv
