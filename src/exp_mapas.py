@@ -5,8 +5,10 @@ Para cada video, no quadro mais decisivo, mostra lado a lado:
   2. Grad-CAM da ResNet-18 + GRU (o modelo oficial; mesma tecnica de
      src/gradcam.py, grade 7x7);
   3. Grad-CAM da ViT-B/16 + GRU: o gradiente da decisao chega aos 196 tokens
-     de imagem do ultimo bloco de atencao (antes da LayerNorm final), grade
-     14x14; peso de cada canal = media do gradiente nos tokens;
+     de imagem na ENTRADA do ultimo bloco de atencao, grade 14x14; peso de
+     cada canal = media do gradiente nos tokens. (Na saida do ultimo bloco o
+     token CLS ja nao depende dos tokens de imagem: o gradiente ali e zero.
+     E a atencao do ultimo bloco que leva os tokens de imagem ao CLS.);
   4. attention rollout da ViT (Abnar & Zuidema, 2020): produto das matrizes
      de atencao (media das 12 cabecas + identidade, normalizada) dos 12
      blocos; linha do token CLS sobre os 196 tokens. Independe da decisao:
@@ -60,18 +62,20 @@ def vit_congelada():
 
 
 def tokens_e_atencao(vit, x):
-    """Roda a ViT guardando os tokens do ultimo bloco e as atencoes de todos os blocos."""
+    """Roda a ViT guardando os tokens na entrada do ultimo bloco e as atencoes de todos."""
     h = vit._process_input(x)
     h = torch.cat([vit.class_token.expand(len(h), -1, -1), h], 1)
     h = h + vit.encoder.pos_embedding
     atencoes = []
-    for bloco in vit.encoder.layers:
+    for i, bloco in enumerate(vit.encoder.layers):
+        if i == len(vit.encoder.layers) - 1:
+            entrada_ultimo = h
         z = bloco.ln_1(h)
         a, w = bloco.self_attention(z, z, z, need_weights=True, average_attn_weights=True)
         atencoes.append(w.detach())
         h = h + a
         h = h + bloco.mlp(bloco.ln_2(h))
-    return h, atencoes  # h: (n, 197, 768) antes da LayerNorm final
+    return entrada_ultimo, atencoes  # (n, 197, 768) na entrada do ultimo bloco
 
 
 def rollout(atencoes):
@@ -98,7 +102,11 @@ def treinar_gru_vit():
 def gradcam_vit(vit, grus, x):
     h, atencoes = tokens_e_atencao(vit, x)
     h = h.detach().requires_grad_(True)
-    f = vit.encoder.ln(h)[:, 0]  # token CLS -> mesma caracteristica usada no experimento
+    ult = vit.encoder.layers[-1]
+    z = ult.ln_1(h)
+    o = h + ult.self_attention(z, z, z, need_weights=False)[0]
+    o = o + ult.mlp(ult.ln_2(o))
+    f = vit.encoder.ln(o)[:, 0]  # token CLS -> mesma caracteristica usada no experimento
     logits = torch.stack([g(f[None])[0] for g in grus])
     prob = float(torch.sigmoid(logits.detach()).mean())
     violento = prob >= 0.5
