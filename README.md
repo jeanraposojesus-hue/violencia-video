@@ -89,4 +89,22 @@ python src/gradcam.py --arquivo cena.mp4 --inicio 6.4 --fim 11.4  # qualquer vid
 
 Figuras em `results/gradcam/`; leitura em `results/gradcam_relatorio.md`.
 
+## Experimentos comparativos (protocolo pre-registrado)
+
+Protocolo: `docs/protocolo_experimentos.md`. Resultados: `results/exp/relatorio_experimentos.md`.
+
+```bash
+python src/extrair_features.py --modelo vit_b_16 --workers 4 --videos-por-lote 4  # data/features_vit/
+python src/exp_cv.py --tarefa violencia          # CV k-fold aninhada 5x3, 10 modelos
+python src/exp_cv.py --tarefa contexto           # esporte x fora do esporte (rotulos em data/anotacao/)
+python src/exp_estatistica.py --tarefa violencia # t corrigido (Nadeau-Bengio) + Holm
+python src/exp_estatistica.py --tarefa contexto
+python src/exp_registrar_final.py --tarefa violencia   # registra o modelo final ANTES do teste
+python src/exp_registrar_final.py --tarefa contexto
+python src/exp_teste.py --tarefa violencia       # teste uma unica vez, bootstrap por grupo, McNemar
+python src/exp_teste.py --tarefa contexto
+python src/exp_mapas.py                          # Grad-CAM ResNet x ViT e atencao da ViT
+python src/exp_figuras.py                        # figuras do relatorio
+```
+
 Todos os scripts usam caminhos relativos a raiz do projeto.
