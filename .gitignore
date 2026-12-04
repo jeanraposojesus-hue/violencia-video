@@ -18,3 +18,4 @@ data/dist_phash.npy
 data/dist_phash_ids.csv
 data/demo/
 data/features_vit/
+data/anotacao/anotador_B_bruto/

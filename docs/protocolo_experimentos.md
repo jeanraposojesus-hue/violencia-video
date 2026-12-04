@@ -163,4 +163,13 @@ validação interna (paciência 8, guarda a melhor época).
 
 ## 9. Desvios do protocolo
 
-(nenhum até o momento)
+1. **2026-12-04: exposição parcial de metadados do anotador B ao anotador
+   A.** Ao salvar os rótulos de B (sem ler o conteúdo), a listagem da
+   ferramenta exibiu o tamanho em bytes de cada arquivo, o que indica o
+   comprimento do rótulo, para os códigos A001–A050. O anotador A só conhece
+   a correspondência código → vídeo de A001–A003 (vista ao testar o script
+   de sorteio). Mitigação: A anota os 997 vídeos violentos em **ordem
+   aleatória**, identificados apenas por um índice de página, sem consultar
+   `data/anotacao/amostra_anotador_B.csv`; o kappa é calculado só depois de
+   A terminar. Relata-se também o kappa sem A001–A003, como análise de
+   sensibilidade.
