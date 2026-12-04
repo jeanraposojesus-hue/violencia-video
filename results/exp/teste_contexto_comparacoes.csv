@@ -1,0 +1,2 @@
+comparacao,so_1_acerta,so_2_acerta,p_mcnemar,dif_acuracia_balanceada,ic95_inf,ic95_sup,p_holm
+vit_b_16/logistica - controle/so_formato,22,1,5.7220458984375e-06,0.22948841698841693,0.1449567187986306,0.31546290977837216,5.7220458984375e-06
