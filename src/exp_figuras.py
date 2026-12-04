@@ -4,6 +4,9 @@
   dos 10 modelos, ResNet-18 x ViT-B/16 lado a lado por classificador.
 - results/exp/fig_mapas_3.png: mapas de 3 videos (acerto e dois erros da
   ResNet), sem o video com rosto em close.
+- results/exp/fig_kfold_hist.png: histogramas do F1 nas 15 dobras, por modelo.
+- results/exp/fig_atencao_vit.png: Grad-CAM da ResNet (que nao tem atencao) x
+  atencao da ViT (ultimo bloco e rollout).
 """
 import re
 from pathlib import Path
@@ -67,7 +70,89 @@ def fig_mapas():
     cv2.imwrite(str(EXP / "fig_mapas_3.png"), np.vstack(pecas))
 
 
+
+
+def fig_kfold_hist():
+    """Histogramas do F1 nas 15 dobras do k-fold, ResNet x ViT, um painel por classificador."""
+    cv = pd.read_csv(EXP / "cv_violencia.csv")
+    clfs = list(NOME_CLF)
+    fig, eixos = plt.subplots(1, 5, figsize=(16, 4.2), sharey=True, facecolor=FUNDO)
+    bins = np.arange(0.900, 1.0001, 0.010)
+    for ax, c in zip(eixos, clfs):
+        ax.set_facecolor(FUNDO)
+        for e in ("resnet18", "vit_b_16"):
+            v = cv[(cv.extrator == e) & (cv.classificador == c)].f1.values
+            ax.hist(v, bins=bins, color=COR[e], alpha=0.55, edgecolor=FUNDO, linewidth=1.5,
+                    label=NOME_EXT[e])
+            ax.axvline(v.mean(), color=COR[e], lw=2.2)
+        ax.set_title(NOME_CLF[c], fontsize=12, color=TINTA)
+        ax.set_xlim(0.90, 1.0)
+        ax.set_xticks([0.90, 0.95, 1.0])
+        ax.tick_params(colors=SUAVE, labelsize=10)
+        for s in ("top", "right"):
+            ax.spines[s].set_visible(False)
+        ax.set_xlabel("F1 na dobra", fontsize=10, color=SUAVE)
+    eixos[0].set_ylabel("nº de dobras (de 15)", fontsize=10, color=SUAVE)
+    eixos[0].legend(loc="upper left", frameon=False, fontsize=9.5)
+    fig.suptitle("Distribuição do F1 nas 15 dobras do k-fold (5 dobras × 3 repetições); linha = média",
+                 x=0.01, ha="left", fontsize=13, color=TINTA)
+    fig.tight_layout()
+    fig.savefig(EXP / "fig_kfold_hist.png", dpi=150, facecolor=FUNDO)
+    plt.close(fig)
+
+
+def fig_atencao():
+    """ResNet-18 (so Grad-CAM, nao tem atencao) x mecanismo de atencao da ViT."""
+    import sys
+    import torch
+    sys.path.insert(0, str(RAIZ / "src"))
+    import gradcam as gc
+    from amostragem import LADO, indices_alvo, normalizar
+    from exp_mapas import rollout, tokens_e_atencao, vit_congelada
+    corpo, grus, lim = gc.carregar_modelos()
+    vit = vit_congelada()
+    inv = pd.read_csv(RAIZ / "data" / "inventario.csv").set_index("video_id")
+    linhas = []
+    for vid, rot in (("Violence/V_1", "Briga (V_1)"), ("Violence/V_408", "Boxe (V_408)")):
+        r = inv.loc[vid]
+        quadros = gc.ler_originais(RAIZ / r.caminho, indices_alvo(r.n_quadros))
+        _, v_r, cam_r, delta = gc.gradcam(corpo, grus, lim, quadros)
+        t = int(np.argmax(delta if v_r else -delta))
+        q = quadros[t]
+        rgb = cv2.cvtColor(cv2.resize(q, (LADO, LADO), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB)
+        with torch.no_grad():
+            _, at = tokens_e_atencao(vit, torch.from_numpy(normalizar(rgb[None])))
+        ult = at[-1][0, 0, 1:].reshape(14, 14).numpy()
+        ult = ult / ult.max()
+        rol = rollout(at)[0]
+        # quadro com a grade de 14 x 14 blocos (como a ViT "corta" a imagem)
+        h, w = q.shape[:2]
+        orig = cv2.cvtColor(cv2.resize(q, (int(w * 240 / h), 240)), cv2.COLOR_BGR2RGB)
+        grade = orig.copy()
+        for k in range(1, 14):
+            x = int(k * grade.shape[1] / 14); y = int(k * grade.shape[0] / 14)
+            grade[:, x] = (255, 255, 255); grade[y, :] = (255, 255, 255)
+        linhas.append((rot, [grade, gc.sobrepor(q, cam_r[t], 240), gc.sobrepor(q, ult, 240),
+                             gc.sobrepor(q, rol, 240)]))
+    tit = ["Quadro em 14×14 blocos\n(como a ViT vê a imagem)", "ResNet-18: Grad-CAM\n(sem atenção; via gradiente)",
+           "ViT: atenção do token CLS\n(último bloco, média das 12 cabeças)", "ViT: atenção acumulada\n(rollout dos 12 blocos)"]
+    fig, eixos = plt.subplots(2, 4, figsize=(15, 6.6), facecolor=FUNDO)
+    for i, (rot, imgs) in enumerate(linhas):
+        for j, im in enumerate(imgs):
+            eixos[i, j].imshow(im)
+            eixos[i, j].axis("off")
+            if i == 0:
+                eixos[i, j].set_title(tit[j], fontsize=11.5, color=TINTA)
+        eixos[i, 0].text(-0.04, 0.5, rot, transform=eixos[i, 0].transAxes, rotation=90,
+                         va="center", ha="right", fontsize=12, color=TINTA)
+    fig.tight_layout()
+    fig.savefig(EXP / "fig_atencao_vit.png", dpi=130, facecolor=FUNDO)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     fig_cv()
     fig_mapas()
+    fig_kfold_hist()
+    fig_atencao()
     print("ok")
