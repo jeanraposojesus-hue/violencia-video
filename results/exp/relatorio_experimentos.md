@@ -130,7 +130,7 @@ protocolo: κ ≥ 0,60). Sem os 3 códigos que o anotador A tinha visto (desvio 
 | Controle: classe majoritária | 0,500 | – |
 | Controle: regra "só pelo formato" | 0,827 | – |
 | **ViT + regressão logística, CV** | **0,996** | [0,990; 1,001] |
-| **ViT + regressão logística, teste (229 violentos)** | **0,996** | [0,986; 1,000] |
+| **ViT + regressão logística, teste (149 violentos, 37 de esporte)** | **0,996** | [0,986; 1,000] |
 
 - Contra o melhor controle: **+0,169** na CV (IC [0,161; 0,176], p de Holm
   < 0,001) e **+0,230** no teste (McNemar: 22 × 1, p < 0,001).
