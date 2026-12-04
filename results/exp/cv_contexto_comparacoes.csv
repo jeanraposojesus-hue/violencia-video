@@ -1,0 +1,2 @@
+familia,comparacao,diferenca_media,ic95_inf,ic95_sup,p,d_padronizado,p_holm,significativo
+modelo x controle,vit_b_16/logistica - so_formato,0.168855606197239,0.16129910864735658,0.1764121037471214,6.289243116494211e-17,26.969982665489805,6.289243116494211e-17,True
